@@ -7,6 +7,36 @@ This file is updated automatically by [release-plz](https://release-plz.dev) fro
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.23.0](https://github.com/notmandatory/bdk/compare/esplora-0.22.1...esplora-0.23.0) - 2026-12-03
+
+### Added
+
+- *(core)* split SyncRequest consuming and read-only iterators
+- *(chain)* [**breaking**] Introduce `CanonicalView` and migrate API
+
+### Fixed
+
+- *(esplora)* treat parallel_requests of 0 as 1
+- *(esplora)* stop paging when the server does not advance the cursor
+- full_scan covers revealed range before applying stop_gap
+- *(esplora)* deduplicate missing txids in fetch_txs_with_outpoints
+- *(esplora)* Bump `esplora-client` to `0.12.3`
+- remove panic from stop gap scan loop
+
+### Other
+
+- update release process for release-plz
+- Merge bitcoindevkit/bdk#2350: docs(esplora): explain prevout trust assumptions
+- *(esplora)* explain prevout trust assumptions
+- *(workspace)* use new `LocalChain::canonical_view` API
+- Remove example_cli
+- *(deps)* [**breaking**] bump `electrsd` to v0.38.0
+- *(esplora)* allow(dead_code) at file level in common
+- *(bdk_esplora,bdk_electrum)* update to new `bdk_testenv` APIs
+- *(example_cli,esplora)* Fix no-std compilation
+- *(msrv)* bump MSRV to `1.85.0`
+- [**breaking**] make `CheckPoint`, `LocalChain`, and `SpkClient` take a generic
+
 ## [esplora-0.22.1]
 
 ### Added

@@ -7,6 +7,34 @@ This file is updated automatically by [release-plz](https://release-plz.dev) fro
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.23.0](https://github.com/notmandatory/bdk/compare/bitcoind_rpc-0.22.0...bitcoind_rpc-0.23.0) - 2026-12-03
+
+### Added
+
+- *(chain)* [**breaking**] classify timelocked outputs as `Immature`
+- *(chain)* [**breaking**] derive balance trust from output ancestry
+- *(chain)* Add min_confirmations parameter to CanonicalView::balance
+- *(chain)* [**breaking**] Introduce `CanonicalView` and migrate API
+
+### Fixed
+
+- *(bitcoind_rpc)* allow filter_iter example to compile on Windows
+- *(rpc)* verify fetched mempool tx txids
+- *(bitcoind_rpc)* emit invalidated heights when start_height is above agreement point
+
+### Other
+
+- update release process for release-plz
+- Merge bitcoindevkit/bdk#2401: fix(bitcoind_rpc): allow filter_iter example to compile on Windows
+- *(rpc)* add Emitter::next_block and Emitter::mempool examples
+- *(workspace)* use new `LocalChain::canonical_view` API
+- *(deps)* [**breaking**] bump `electrsd` to v0.38.0
+- use `core::error::Error`
+- *(bdk_bitcoind_rpc)* update it's tests to use `ClientExt`
+- *(msrv)* bump MSRV to `1.85.0`
+- *(example)* Reuse `CanonicalView` in filter iter example
+- [**breaking**] make `CheckPoint`, `LocalChain`, and `SpkClient` take a generic
+
 ## [bitcoind_rpc-0.22.0]
 
 ### Fixed

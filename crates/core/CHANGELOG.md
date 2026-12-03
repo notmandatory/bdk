@@ -9,6 +9,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [0.7.0](https://github.com/notmandatory/bdk/compare/core-0.6.2...core-0.7.0) - 2026-12-03
+
+### Added
+
+- *(core)* allow serialization of SyncResponse and FullScanResponse
+- *(core)* split SyncRequest consuming and read-only iterators
+- *(core,chain)* introduce `CanonicalizationTask` and `ChainQuery`
+- *(core)* Optimize `CheckPointIter` using pskip
+- *(core)* [**breaking**] Remove unused methods of `CheckPointEntry`
+- *(core)* add skiplist to CheckPoint for faster traversal
+- *(chain,electrum)* Make clippy happy
+- *(chain)* [**breaking**] Add `ApplyBlockError` for `prev_blockhash` validation
+- *(core)* Initial work on `CheckPointEntry`
+- *(core)* Add `prev_blockhash` method to `ToBlockHash` trait
+- *(core)* add median-time-past calculation to CheckPoint
+
+### Fixed
+
+- *(core)* generalize is_empty for SyncResponse and FullScanResponse and derive Clone, PartialEq
+- *(chain,core)* prevent serde from implicitly leaking std into no_std environments
+- full_scan covers revealed range before applying stop_gap
+- *(core)* `Checkpoint::insert` now evicts on `prev_blockhash` mismatch
+- *(core)* `push` now errors on `prev_blockhash` mismatch
+- *(docs)* in keychain_txout.rs and spk_client.rs
+- *(core)* Memory leak bugs in `CheckPoint::drop` impl
+
+### Other
+
+- update release process for release-plz
+- Merge bitcoindevkit/bdk#2417: fix(core): generalize is_empty for SyncResponse and FullScanResponse and derive Clone, PartialEq
+- cargo fmt `crates/core/src/lib.rs`
+- Merge bitcoindevkit/bdk#2354: docs(core): document hashbrown feature's fixed-key hashing
+- *(core)* document hashbrown feature's fixed-key hashing
+- *(core)* require `CheckPoint` data to be determined by its block hash
+- Merge bitcoindevkit/bdk#2233: test(core): cover SyncRequest inspect progress and expected txid merging
+- *(core)* cover SyncRequest inspect progress and expected txid merging
+- *(core)* add random-access skiplist benchmark
+- Merge bitcoindevkit/bdk#2182: fix: full_scan covers revealed range before applying stop_gap
+- address review feedback on `prev_blockhash` validation
+- *(core)* address review feedback on docs and tests
+- *(core)* address review feedback on checkpoint tests
+- *(core)* Add module-level docs for `checkpoint_entry`
+- *(core)* add tests for CheckPoint::push and insert methods
+- *(chain)* make `TestLocalChain` generic and add `prev_blockhash` test
+- document TxUpdate temporal context requirements
+- Merge bitcoindevkit/bdk#2083: fix: no `Debug` on `Display` implementations
+- *(core)* add detailed SyncRequest output example
+- *(msrv)* bump MSRV to `1.85.0`
+- *(chain)* update docs for `CheckPoint` and `SyncRequest`
+- [**breaking**] make `CheckPoint`, `LocalChain`, and `SpkClient` take a generic
+
 ## [core-0.6.2]
 
 ### Added
