@@ -7,15 +7,11 @@ This file is updated automatically by [release-plz](https://release-plz.dev) fro
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.6.5](https://github.com/notmandatory/bdk/compare/core-0.6.4...core-0.6.5) - 2026-12-03
+## [0.6.5](https://github.com/bitcoindevkit/bdk/compare/core-0.6.4...core-0.6.5)
 
 ### Fixed
 
-- *(chain,core)* backport serde no-std fix to 0.23.x
-
-### Other
-
-- update release process for release-plz
+- Fix `no_std` builds with the `serde` feature enabled; `serde`'s `std` feature is now enabled only through the `std` feature ([8ba7639](https://github.com/bitcoindevkit/bdk/commit/8ba7639), backport of [#2227](https://github.com/bitcoindevkit/bdk/pull/2227))
 
 ## [core-0.6.4]
 
